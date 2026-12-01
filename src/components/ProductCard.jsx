@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
                     src={product.image}
                     alt={product.name}
                     width={600}
-                    height={400}
+                    height={450}
                     loading="lazy"
                     decoding="async"
                     className="card-img"
