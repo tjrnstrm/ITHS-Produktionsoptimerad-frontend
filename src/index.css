@@ -466,6 +466,7 @@ textarea {
 
 .product-img {
     width: 100%;
+    height: auto;
     border-radius: 16px;
 }
 
@@ -481,6 +482,7 @@ textarea {
 /* ---------- About ---------- */
 .about-hero {
     width: 100%;
+    height: auto;
     border-radius: 16px;
     margin: 1.5rem 0;
 }
@@ -513,6 +515,7 @@ textarea {
 
 .team-member img {
     width: 100%;
+    height: auto;
     border-radius: 50%;
 }
 
