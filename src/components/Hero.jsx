@@ -6,7 +6,7 @@ export default function Hero() {
     return (
         <div
             className="hero" alt="Fikabarens bakgrundbild"
-            style={{ backgroundImage: 'url(/images/hero.avif)' }}
+            style={{ backgroundImage: 'url(/images/hero.webp)' }}
         >
             <div className="hero-overlay">
                 <div className="hero-title animate__animated animate__fadeInUp">
