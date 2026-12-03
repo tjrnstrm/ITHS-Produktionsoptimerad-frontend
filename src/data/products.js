@@ -1,10 +1,23 @@
+import kanelbulleImg from '../assets/images/products/kanelbulle.webp'
+import kardemummabulleImg from '../assets/images/products/kardemummabulle.webp'
+import prinsesstartaImg from '../assets/images/products/prinsesstarta.webp'
+import semlaImg from '../assets/images/products/semla.webp'
+import chokladbollImg from '../assets/images/products/chokladboll.webp'
+import kladdkakaImg from '../assets/images/products/kladdkaka.webp'
+import mazarinImg from '../assets/images/products/mazarin.webp'
+import dammsugareImg from '../assets/images/products/dammsugare.webp'
+import bryggkaffeImg from '../assets/images/products/bryggkaffe.webp'
+import cafeLatteImg from '../assets/images/products/cafe-latte.webp'
+import chaiTeImg from '../assets/images/products/chai-te.webp'
+import raksmorgasImg from '../assets/images/products/raksmorgas.webp'
+
 const products = [
     {
         id: 'kanelbulle',
         name: 'Kanelbulle',
         category: 'bakverk',
         price: 38,
-        image: '/images/products/kanelbulle.webp',
+        image: kanelbulleImg,
         description:
             'Klassisk kanelbulle bakad på smördeg med mycket kanel och pärlsocker. Bakas varje morgon i vårt eget bageri.',
         allergens: ['gluten', 'mjölk', 'ägg'],
@@ -15,7 +28,7 @@ const products = [
         name: 'Kardemummabulle',
         category: 'bakverk',
         price: 40,
-        image: '/images/products/kardemummabulle.webp',
+        image: kardemummabulleImg,
         description:
             'Knuten bulle med nymald kardemumma och en glaze av smör och socker.',
         allergens: ['gluten', 'mjölk', 'ägg'],
@@ -26,7 +39,7 @@ const products = [
         name: 'Prinsessbakelse',
         category: 'tartor',
         price: 65,
-        image: '/images/products/prinsesstarta.webp',
+        image: prinsesstartaImg,
         description:
             'Sockerkaksbotten, hallonsylt, vaniljkräm och vispad grädde under ett lock av grön marsipan.',
         allergens: ['gluten', 'mjölk', 'ägg', 'mandel'],
@@ -37,7 +50,7 @@ const products = [
         name: 'Semla',
         category: 'bakverk',
         price: 55,
-        image: '/images/products/semla.webp',
+        image: semlaImg,
         description:
             'Vetebulle fylld med mandelmassa och vispgrädde. Finns året runt hos oss!',
         allergens: ['gluten', 'mjölk', 'mandel'],
@@ -48,7 +61,7 @@ const products = [
         name: 'Chokladboll',
         category: 'smakakor',
         price: 25,
-        image: '/images/products/chokladboll.webp',
+        image: chokladbollImg,
         description:
             'Havre, kakao, smör och kaffe rullad i pärlsocker eller kokos.',
         allergens: ['havre', 'mjölk'],
@@ -59,7 +72,7 @@ const products = [
         name: 'Kladdkaka',
         category: 'tartor',
         price: 48,
-        image: '/images/products/kladdkaka.webp',
+        image: kladdkakaImg,
         description: 'Seg chokladkaka serverad med lättvispad grädde.',
         allergens: ['gluten', 'mjölk', 'ägg'],
         popular: false
@@ -69,7 +82,7 @@ const products = [
         name: 'Mazarin',
         category: 'smakakor',
         price: 32,
-        image: '/images/products/mazarin.webp',
+        image: mazarinImg,
         description: 'Mördegsform med mandelfyllning och en tunn glasyr.',
         allergens: ['gluten', 'mjölk', 'ägg', 'mandel'],
         popular: false
@@ -79,7 +92,7 @@ const products = [
         name: 'Punschrulle',
         category: 'smakakor',
         price: 30,
-        image: '/images/products/dammsugare.webp',
+        image: dammsugareImg,
         description:
             'Kakfyllning smaksatt med arrak, inslagen i grön marsipan och doppad i choklad.',
         allergens: ['gluten', 'mjölk'],
@@ -90,7 +103,7 @@ const products = [
         name: 'Bryggkaffe',
         category: 'drycker',
         price: 32,
-        image: '/images/products/bryggkaffe.webp',
+        image: bryggkaffeImg,
         description:
             'Mellanrostat kaffe från vårt lokala rosteri. Påtår ingår.',
         allergens: [],
@@ -101,7 +114,7 @@ const products = [
         name: 'Caffè latte',
         category: 'drycker',
         price: 48,
-        image: '/images/products/cafe-latte.webp',
+        image: cafeLatteImg,
         description:
             'Dubbel espresso med ångad mjölk. Välj havre- eller laktosfri mjölk utan extra kostnad.',
         allergens: ['mjölk'],
@@ -112,7 +125,7 @@ const products = [
         name: 'Chai latte',
         category: 'drycker',
         price: 52,
-        image: '/images/products/chai-te.webp',
+        image: chaiTeImg,
         description:
             'Kryddigt svart te med kanel, ingefära och kardemumma, toppat med mjölkskum.',
         allergens: ['mjölk'],
@@ -123,7 +136,7 @@ const products = [
         name: 'Räksmörgås',
         category: 'smorgasar',
         price: 135,
-        image: '/images/products/raksmorgas.webp',
+        image: raksmorgasImg,
         description:
             'Surdegsbröd med ägg, majonnäs, handskalade räkor, dill och citron.',
         allergens: ['gluten', 'ägg', 'skaldjur'],
