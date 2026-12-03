@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import Icon from './Icon'
+import logoImg from '../assets/images/logo-480w.webp'
 
 export default function Header() {
     const [open, setOpen] = useState(false)
@@ -13,7 +14,7 @@ export default function Header() {
             <div className="header-inner">
                 <div className="logo" onClick={() => navigate('/')}>
                     <img
-                        src="/images/logo-480w.webp"
+                        src={logoImg}
                         width={480}
                         height={144}
                         alt="Fikabarens logga med hemsidans namn och bild på en bulle"
