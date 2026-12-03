@@ -1,0 +1,45 @@
+# Optimeringar - Fikabaren
+Denna fil är en dokumentation av Fikabarens optimeringar
+
+## Leon - Ruttbaserad code splitting med React.lazy och Suspense
+
+Problem:
+Sidkomponenterna importerades direkt i App.jsx vilket skapade en större huvudbundle än nödvändigt. Problemet var att vi laddade in kod för sidor som användaren ännu inte besökt.
+
+Åtgärd:
+Uppdaterade App.jsx så att sidkomponenterna laddas med React.lazy och Suspense för fallback.
+
+Teknisk motivering:
+Genom dynamiska importer vid rutt lägger bundlern ut ruttspecifik kod till egna chunks som sedan endast hämtas vid behov. Det vill säga när användaren besöker sidan.
+
+Pull Request: Pull Request gjordes på branchen "perf/code-splitting-lazy-suspense" och mergades till main (87b93a4)
+
+Före/efter-resultat:
+Före (på `main`, commit `c7dae8c`): `2187` moduler (`1.36s`), `dist/assets/index-CWxAgu7y.js`: `2,754.91 kB` (`gzip: 688.54 kB`), `dist/assets/style-wrngAwv2.css`: `31.72 kB` (`gzip: 5.47 kB`), inga separata route-chunks.
+
+Efter: (på `main`, commit `87b93a4`): `2188` moduler (`4.55s`), `dist/assets/index-DT06lZOh.js`: `2,532.10 kB` (`gzip: 613.70 kB`), `dist/assets/style-wrngAwv2.css`: `31.72 kB` (`gzip: 5.47 kB`), samt separata chunks som `About-BwMJ1rny.js` (`207.20 kB` / `71.33 kB` gzip), `jsx-runtime-BMsyJmCf.js` (`9.30 kB` / `3.56 kB` gzip), `Product-B-_fzEIp.js` (`1.89 kB` / `0.81 kB` gzip), `Menu-E_2J9zDU.js` (`1.88 kB` / `0.83 kB` gzip), `Contact-BuHORA3W.js` (`1.79 kB` / `0.80 kB` gzip), `Cart-BqoCXQEx.js` (`1.73 kB` / `0.69 kB` gzip) och `NotFound-BuujGjLk.js` (`0.38 kB` / `0.27 kB` gzip).
+
+Notera: Eftersom main mergades in i branchen innan bygget speglar mätningen både ändringarna i src/App.jsx och det som redan fanns på main.
+
+Slutsats: Vi kan se att optimeringen minskade bundlen på `main` från `2,754.91 kB` (`688.54 kB` gzip) till `2,532.10 kB` (`613.70 kB` gzip).
+
+## Leon - borttagning av lodash
+
+Problem: Lodash lade till tredjepartskod som inte var nödvändig.
+
+Åtgärd: Avinstallerade lodash och uppdaterade de filer som använde biblioteket (CartContext.jsx, Menu.jsx, Product.jsx, format.js, recommendations.js).
+
+Teknisk motivering: Rensning av onödiga bibliotek kan minska mängden JavaScript som bundlas, minifieras, parsas samt körs i webbläsaren.
+
+Pull Request:
+Gjordes på branch perf/remove-lodash och mergades till main (0dbd67d)
+
+Före/efter-resultat
+Före:
+Före (på `main`, commit `87b93a4`): `2188` moduler (`4.55s`), `dist/assets/index-DT06lZOh.js`: `2,532.10 kB` (`gzip: 613.70 kB`), `dist/assets/style-wrngAwv2.css`: `31.72 kB` (`gzip: 5.47 kB`).
+
+Efter:
+(på `main`, commit `0dbd67d`): `2187` moduler (`2.43s`), `dist/assets/index-C_6-ZpWr.js`: `2,460.39 kB` (`gzip: 587.36 kB`), `dist/assets/style-wrngAwv2.css`: `31.72 kB` (`gzip: 5.47 kB`).
+
+Slutsats:
+Borttagningen av lodash minskade bundlen med 71,71 kb råstorlek (26.34 kB gzip) på main samt minskade antalet transformerade moduler från tidigare 2188 till 2187.
