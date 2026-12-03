@@ -43,3 +43,27 @@ Efter:
 
 Slutsats:
 Borttagningen av lodash minskade bundlen med 71,71 kb råstorlek (26.34 kB gzip) på main samt minskade antalet transformerade moduler från tidigare 2188 till 2187.
+
+## Leon - Borttagning av moment
+
+Problem:
+Moment laddade ner språk och datumsbibliotek problemet var främst att paketet var tungt och det behövdes inte.
+
+Åtgärd:
+Ersatte moment med inbyggda Intl och Date samt avinstallerade moment.
+teknisk motivering:
+Moderna webbläsare har redan tillång till datum och tidformatering samt språk. Att ta bort moment miskar bundle storleken vi undviker även att hela språkpaketet skickas till klienten.
+
+Pull Request:
+Genomfördes i perf/remove-moment och mergades till main
+
+Före/efter-resultat
+Innan optimering:
+Transformerade moduler: 2187
+Huvudbundle (dist/assets/index-*.js): 2,460.39 kB (gzip: 587.36 kB)
+Efter optimering:
+Transformerade moduler: 2186
+
+Huvudbundle (dist/assets/index-*.js): 2,159.71 kB (gzip: 508.54 kB)
+Slutsats:
+Borttagningen av moment minskade huvudbundlen med 300.68 kB (78.82 kB gzip)
