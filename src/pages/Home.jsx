@@ -7,6 +7,7 @@ import Newsletter from '../components/Newsletter'
 import products from '../data/products'
 import reviews from '../data/reviews.json'
 import { scoreProducts, latestReviews } from '../utils/recommendations'
+import interiorImg from '../assets/images/about/interior.webp'
 
 export default function Home() {
     const [shownReviews, setShownReviews] = useState([])
@@ -53,7 +54,7 @@ export default function Home() {
 
             <div className="section split">
                 <img
-                    src="/images/about/interior.webp"
+                    src={interiorImg}
                     className="split-img"
                     alt="Vardagsrum illustration hos fikabaren"
                     loading="lazy"
