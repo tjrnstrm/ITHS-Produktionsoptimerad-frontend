@@ -9,12 +9,5 @@ export default defineConfig({
     cssMinify: false,
     cssCodeSplit: false,
     assetsInlineLimit: 0,
-    rollupOptions: {
-      output: {
-        entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
-        assetFileNames: 'assets/[name][extname]',
-      },
-    },
   },
 })
