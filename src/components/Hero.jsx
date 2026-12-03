@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import heroImg from '../assets/images/hero.webp'
 
 export default function Hero() {
     const navigate = useNavigate()
@@ -6,7 +7,7 @@ export default function Hero() {
     return (
         <div
             className="hero" alt="Fikabarens bakgrundbild"
-            style={{ backgroundImage: 'url(/images/hero.webp)' }}
+            style={{ backgroundImage: `url(${heroImg})` }}
         >
             <div className="hero-overlay">
                 <div className="hero-title animate__animated animate__fadeInUp">

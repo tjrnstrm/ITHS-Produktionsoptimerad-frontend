@@ -1,15 +1,20 @@
 import { Bar, Line } from 'react-chartjs-2';
 import 'chart.js/auto';
+import interiorImg from '../assets/images/about/interior.webp';
+import team1Img from '../assets/images/about/team-1.webp';
+import team2Img from '../assets/images/about/team-2.webp';
+import team3Img from '../assets/images/about/team-3.webp';
+import team4Img from '../assets/images/about/team-4.webp';
 
 const team = [
   {
     name: 'Birgitta Lind',
     role: 'Grundare & bagare',
-    image: '/images/about/team-1.webp',
+    image: team1Img,
   },
-  { name: 'Jonas Ek', role: 'Konditor', image: '/images/about/team-2.webp' },
-  { name: 'Amira Haddad', role: 'Barista', image: '/images/about/team-3.webp' },
-  { name: 'Pelle Sundin', role: 'Kafévärd', image: '/images/about/team-4.webp' },
+  { name: 'Jonas Ek', role: 'Konditor', image: team2Img },
+  { name: 'Amira Haddad', role: 'Barista', image: team3Img },
+  { name: 'Pelle Sundin', role: 'Kafévärd', image: team4Img },
 ];
 
 const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
@@ -19,7 +24,7 @@ export default function About() {
     <div className="page">
       <div className="page-title">Om Fikabaren</div>
       <img
-        src="/images/about/interior.webp"
+        src={interiorImg}
         className="about-hero"
         alt="Illustration av Fikabarens interiör"
         width={800}
