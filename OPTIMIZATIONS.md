@@ -67,3 +67,28 @@ Transformerade moduler: 2186
 Huvudbundle (dist/assets/index-*.js): 2,159.71 kB (gzip: 508.54 kB)
 Slutsats:
 Borttagningen av moment minskade huvudbundlen med 300.68 kB (78.82 kB gzip)
+
+## Leon - Optimering av lucide react ikoner
+
+Problem: Visualizer visade att lucide react tog en stor bit i bundlern anledningen hade med att koden innan importerade alla ikoner.
+
+Åtgärd:
+Åtgärden var att endast importera de ikoner som faktiskt användes. I detta fall var det 11 ikoner.
+
+Teknisk motivering:
+Det blir tungt att importera hela lucide react när vi använder en liten del av biblioteket.
+
+Pull Request:
+Genomfördes på pref/lucide-icons och mergades till main
+
+Före efter-resultat:
+Innan optimering:
+Transformerade moduler: 2186
+Huvudbundle: (dist/assets/index-*.js): 2,159.71 kB (gzip: 508.54 kB)
+
+Efter optimering:
+Transformerade moduler: 2186
+Huvudbundle: (dist/assets/index-*.js): 1,302.23 kB (gzip: 292.55 kB)
+
+Slutsats:
+Optimeringen av lucide-react minskade bundeln med 857,48 kB (215,99 kB).
