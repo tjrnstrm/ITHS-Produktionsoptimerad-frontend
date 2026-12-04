@@ -1,6 +1,6 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import products, { categories } from '../data/products'
-import reviews from '../data/reviews.json'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
 import ReviewList from '../components/ReviewList'
@@ -10,7 +10,19 @@ import Icon from '../components/Icon'
 export default function Product() {
     const { id } = useParams()
     const { add } = useCart()
+    const [reviews, setReviews] = useState([])
     const product = products.find((p) => p.id === id)
+
+    useEffect(() => {
+        let active = true
+        import('../data/reviews.json').then(({ default: loadedReviews }) => {
+            if (!active) return
+            setReviews(loadedReviews)
+        })
+        return () => {
+            active = false
+        }
+    }, [id])
 
     if (!product) {
         return (
