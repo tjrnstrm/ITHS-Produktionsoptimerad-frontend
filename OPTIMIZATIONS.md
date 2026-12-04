@@ -1,4 +1,5 @@
 # Optimeringar - Fikabaren
+
 Denna fil är en dokumentation av Fikabarens optimeringar
 
 ## Leon - Ruttbaserad code splitting med React.lazy och Suspense
@@ -60,11 +61,11 @@ Genomfördes i perf/remove-moment och mergades till main
 Före/efter-resultat
 Innan optimering:
 Transformerade moduler: 2187
-Huvudbundle (dist/assets/index-*.js): 2,460.39 kB (gzip: 587.36 kB)
+Huvudbundle (dist/assets/index-\*.js): 2,460.39 kB (gzip: 587.36 kB)
 Efter optimering:
 Transformerade moduler: 2186
 
-Huvudbundle (dist/assets/index-*.js): 2,159.71 kB (gzip: 508.54 kB)
+Huvudbundle (dist/assets/index-\*.js): 2,159.71 kB (gzip: 508.54 kB)
 Slutsats:
 Borttagningen av moment minskade huvudbundlen med 300.68 kB (78.82 kB gzip)
 
@@ -84,11 +85,81 @@ Genomfördes på pref/lucide-icons och mergades till main
 Före efter-resultat:
 Innan optimering:
 Transformerade moduler: 2186
-Huvudbundle: (dist/assets/index-*.js): 2,159.71 kB (gzip: 508.54 kB)
+Huvudbundle: (dist/assets/index-\*.js): 2,159.71 kB (gzip: 508.54 kB)
 
 Efter optimering:
 Transformerade moduler: 2186
-Huvudbundle: (dist/assets/index-*.js): 1,302.23 kB (gzip: 292.55 kB)
+Huvudbundle: (dist/assets/index-\*.js): 1,302.23 kB (gzip: 292.55 kB)
 
 Slutsats:
 Optimeringen av lucide-react minskade bundeln med 857,48 kB (215,99 kB).
+
+## Leon - Lazy review
+
+Problem: Visualizer visade att reviews.json tog en stor bit i bundeln och en av anledningarna var att koden importerade hela json filen i Home.jsx och Product.jsx
+
+Åtgärd: Ändrade till dynamisk import med import('../data/reviews.json') i useEffect för Home.jsx och Product.jsx och sparade recensionerna i ett state.
+
+Teknisk motivering:
+Det blev tungt att hämta hela json datan direkt vid start.
+
+Pull Request:
+Genomförd i perf/lazy-reviews och mergades till main
+
+Före/efter-resultat:
+Innan optimering
+Huvudbundle: (dist/assets/index-\*.js): 1,302.23 kB (gzip: 292.55 kB)
+
+Efter optimering:
+
+Huvudbundle: (dist/assets/index-\*.js): 271.03 kB (gzip: 86.97 kB) samt att recensionsdatan bröts ut till en egen chunk (reviews-DZLwFGdE.js på 1,031.44 kB / 204.38 kB gzip)
+
+Slutsats:
+Optimeringen drog ner på huvudbundlen.
+
+## Leon - Chart.js tree-shaking
+
+Problem:
+About.jsx importerade chart.js/auto vilket hämtade hela Chart.js biblioteket.
+
+Åtgärd:
+Bytte import chart.js/auto och importerade endast det som användes.
+
+Teknisk motivering:
+Det blir tungt att importera hela Chart.js biblioteket speciellt när vi använder en liten del av den. Genom att importera de nödvändiga modulerna kan bundler utesluta onödig Chart.js kod.
+
+Pull Request:
+Genomförd i perf/tree-shake-charts och mergades till main.
+
+Före/efter-resultat:
+Innan optimering:
+About-chunk (dist/assets/About-\*.js): 207.20 kB (gzip: 71.33 kB)
+
+Efter optimering:
+About-chunk (dist/assets/About-\*.js): 174.72 kB (gzip: 61.14 kB) (-32.48 kB / -10.19 kB gzip).
+
+Slutsats:
+Optimeringen minskade chunken utan att ge error.
+
+## Leon - Borttagning av dubbletter i reviews.json
+
+Problem: Reviews.json filen hade ett flertal dubbletter av likadana recensioner detta gjorde reviews.json väldigt tung samtidigt som det renderade likadana omdömen i plattformen.
+
+Åtgärd:
+Rensade alla dubbletter, totalt: 2 309.
+
+Teknisk motivering:
+Att skicka dubbletter i JSON-datan tar onödig bandbredd och minne i webbläsaren utan att ge någon ny information
+
+Pull Request:
+Genomförd i perf/duplicate-reviews och mergad till main.
+
+Före/efter-resultat:
+Innan optimering:
+reviews-chunk (dist/assets/reviews-\*.js): 1,031.44 kB (gzip: 204.38 kB)
+
+Efter optimering:
+reviews-chunk (dist/assets/reviews-\*.js): 78.84 kB (gzip: 17.09 kB) (-952.60 kB / -187.29 kB gzip).
+
+Slutsats:
+Rensingen av dubletterna minskade reviews med runt 92% och tog bort varningen för chunks över 500 kB i npm run build. Recensionerna syns nu även mer korrekt då den inte visar samma recension flertal gånger.
