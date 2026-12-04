@@ -3,3 +3,12 @@
 - Använde för att konvertera png bilder till webp.
 - Använde för att sätta måtten för att förebygga layoutförskjutningar.
 - Importera bilder genom koden istället, för att bilderna ska hashas i dist.
+
+## Leon AI: Claude/ Copilot
+
+- Använde vid konvertering av bilder från png → webp
+- Använde AI för bild måtten
+- Använde AI för att rensa reviews.json filen av dubbletter
+
+**Exempel där ett AI-förslag behövde ändras:**
+I början importerade `format.js` hela `moment/min/moment-with-locales` tillsammans med `moment.locale('sv'). Jag fick förslaget att istället bara importera det svenska språket. Detta fungerade inte som väntat för omdömenas datum (fromNow) då de ändrades till engelska (e.x _"a year ago"_) i stället för svenska. Jag valde sedan att ta bort moment.
