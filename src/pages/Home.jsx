@@ -5,23 +5,35 @@ import ProductCard from '../components/ProductCard'
 import ReviewList from '../components/ReviewList'
 import Newsletter from '../components/Newsletter'
 import products from '../data/products'
-import reviews from '../data/reviews.json'
 import { scoreProducts, latestReviews } from '../utils/recommendations'
 import interiorImg from '../assets/images/about/interior.webp'
 
 export default function Home() {
+    const [reviews, setReviews] = useState([])
     const [shownReviews, setShownReviews] = useState([])
+
+    useEffect(() => {
+        let active = true
+        import('../data/reviews.json').then(({ default: loadedReviews }) => {
+            if (!active) return
+            setReviews(loadedReviews)
+        })
+        return () => {
+            active = false
+        }
+    }, [])
 
     // Räknas om vid varje rendering
     const favorites = scoreProducts(products, reviews).slice(0, 6)
 
     useEffect(() => {
+        if (reviews.length === 0) return
         const t = setTimeout(
             () => setShownReviews(latestReviews(reviews, 3)),
             900
         )
         return () => clearTimeout(t)
-    }, [])
+    }, [reviews])
 
     return (
         <div>
