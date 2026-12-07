@@ -4,17 +4,17 @@ import Icon from './Icon'
 
 export default function Footer() {
     return (
-        <div className="footer">
+        <footer className="footer">
             <div className="footer-grid">
                 <div>
-                    <div className="footer-title">Fikabaren</div>
+                    <h2 className="footer-title">Fikabaren</h2>
                     <p className="muted">
                         Hantverksbageri och kafé sedan 1998. Vi bakar allt från
                         grunden, varje dag.
                     </p>
                 </div>
                 <div>
-                    <div className="footer-title">Öppettider</div>
+                    <h2 className="footer-title">Öppettider</h2>
                     <p className="muted">
                         Mån–fre 07–19
                         <br />
@@ -30,7 +30,7 @@ export default function Footer() {
                     </p>
                 </div>
                 <div>
-                    <div className="footer-title">Hitta hit</div>
+                    <h2 className="footer-title">Hitta hit</h2>
                     <p className="muted">
                         Kanelgatan 12
                         <br />
@@ -41,7 +41,7 @@ export default function Footer() {
                     </Link>
                 </div>
                 <div>
-                    <div className="footer-title">Följ oss</div>
+                    <h2 className="footer-title">Följ oss</h2>
                     <div className="social">
                         <a
                             href="https://instagram.com"
@@ -70,6 +70,6 @@ export default function Footer() {
             <p className="copyright">
                 © {new Date().getFullYear()} Fikabaren AB
             </p>
-        </div>
+        </footer>
     )
 }

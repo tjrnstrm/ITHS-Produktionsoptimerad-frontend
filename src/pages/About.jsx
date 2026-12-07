@@ -41,7 +41,7 @@ const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
 export default function About() {
     return (
         <div className="page">
-            <div className="page-title">Om Fikabaren</div>
+            <h1 className="page-title">Om Fikabaren</h1>
             <img
                 src={interiorImg}
                 className="about-hero"
@@ -64,55 +64,61 @@ export default function About() {
                 </p>
             </div>
 
-            <h3>Fikabaren i siffror</h3>
-            <div className="charts">
-                <div className="chart">
-                    <Bar
-                        data={{
-                            labels: years,
-                            datasets: [
-                                {
-                                    label: 'Bakade kanelbullar (tusental)',
-                                    data: [42, 38, 51, 64, 71, 80, 92],
-                                    backgroundColor: '#c7a17a'
-                                }
-                            ]
-                        }}
-                    />
-                </div>
-                <div className="chart">
-                    <Line
-                        data={{
-                            labels: years,
-                            datasets: [
-                                {
-                                    label: 'Koppar kaffe per dag',
-                                    data: [180, 120, 210, 260, 300, 320, 355],
-                                    borderColor: '#6b4226'
-                                }
-                            ]
-                        }}
-                    />
-                </div>
-            </div>
-
-            <h3>Vi som jobbar här</h3>
-            <div className="team">
-                {team.map((m) => (
-                    <div key={m.name} className="team-member">
-                        <img
-                            src={m.image}
-                            alt={m.name}
-                            width={500}
-                            height={500}
-                            loading="lazy"
-                            decoding="async"
+            <section>
+                <h2>Fikabaren i siffror</h2>
+                <div className="charts">
+                    <div className="chart">
+                        <Bar
+                            data={{
+                                labels: years,
+                                datasets: [
+                                    {
+                                        label: 'Bakade kanelbullar (tusental)',
+                                        data: [42, 38, 51, 64, 71, 80, 92],
+                                        backgroundColor: '#c7a17a'
+                                    }
+                                ]
+                            }}
                         />
-                        <div className="team-name">{m.name}</div>
-                        <div className="muted">{m.role}</div>
                     </div>
-                ))}
-            </div>
+                    <div className="chart">
+                        <Line
+                            data={{
+                                labels: years,
+                                datasets: [
+                                    {
+                                        label: 'Koppar kaffe per dag',
+                                        data: [
+                                            180, 120, 210, 260, 300, 320, 355
+                                        ],
+                                        borderColor: '#6b4226'
+                                    }
+                                ]
+                            }}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Vi som jobbar här</h2>
+                <div className="team">
+                    {team.map((m) => (
+                        <div key={m.name} className="team-member">
+                            <img
+                                src={m.image}
+                                alt={m.name}
+                                width={500}
+                                height={500}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <h3 className="team-name">{m.name}</h3>
+                            <div className="muted">{m.role}</div>
+                        </div>
+                    ))}
+                </div>
+            </section>
         </div>
     )
 }

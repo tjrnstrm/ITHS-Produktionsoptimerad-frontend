@@ -43,15 +43,19 @@ export default function Menu() {
 
     return (
         <div className="page">
-            <div className="page-title">Vår meny</div>
+            <h1 className="page-title">Vår meny</h1>
             <p className="muted">
                 Allt bakas på plats varje morgon. Fråga personalen om
                 allergener.
             </p>
 
             <div className="filters">
+                <label className="sr-only" htmlFor="search">
+                    Sök bland bakverk och drycker
+                </label>
                 <input
                     className="search"
+                    id="search"
                     placeholder="Sök bland bakverk och drycker..."
                     value={input}
                     onChange={(e) => {
@@ -72,13 +76,14 @@ export default function Menu() {
 
             <div className="chips">
                 {['alla', ...Object.keys(categories)].map((c) => (
-                    <div
+                    <button
                         key={c}
+                        type="button"
                         className={`chip ${category === c ? 'chip-active' : ''}`}
                         onClick={() => setCategory(c)}
                     >
                         {c === 'alla' ? 'Alla' : categories[c]}
-                    </div>
+                    </button>
                 ))}
             </div>
 
@@ -87,14 +92,14 @@ export default function Menu() {
             )}
 
             {Object.keys(grouped).map((cat) => (
-                <div key={cat} className="menu-group">
-                    <h4>{categories[cat]}</h4>
+                <section key={cat} className="menu-group">
+                    <h2 className="menu-category-title">{categories[cat]}</h2>
                     <div className="grid">
                         {grouped[cat].map((p) => (
                             <ProductCard key={p.id} product={p} />
                         ))}
                     </div>
-                </div>
+                </section>
             ))}
         </div>
     )
