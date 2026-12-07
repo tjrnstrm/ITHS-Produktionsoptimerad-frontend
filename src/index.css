@@ -2,12 +2,12 @@
 
 :root {
     --brown: #6b4226;
-    --brown-light: #c7a17a;
+    --brown-light: #8c5832;
     --cream: #f8f1e7;
     --beige: #efe3d0;
-    --text: #4a3b30;
-    --muted: #b4a594;
-    --accent: #e8a87c;
+    --text: #3f3127;
+    --muted: #6e5c4f;
+    --accent: #b85d19;
     --white: #fffdf9;
 }
 
@@ -698,8 +698,9 @@ h3.card-title {
 }
 
 .footer .muted,
-.footer a {
-    color: #9c7a62;
+.footer a,
+.copyright {
+    color: #e6d5c3;
 }
 
 h2.footer-title {
@@ -727,12 +728,11 @@ h2.footer-title {
 }
 
 .closed {
-    color: #d98880;
+    color: #ffb4a9;
 }
 
 .copyright {
     text-align: center;
-    color: #9c7a62;
     font-size: 0.8rem;
     margin-top: 2rem;
 }

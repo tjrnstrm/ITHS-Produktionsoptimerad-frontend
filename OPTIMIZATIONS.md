@@ -227,7 +227,7 @@ Optimeringen ökade lighthouse poängen i alla sidor men inte till lika hög gra
 ## Leon - Optimering av tangentbordsnavigering
 
 Problem:
-CSS filen hade stylingen *:focus {outline: none} detta är problematiskt då fokus ringen inte syns. För personer som förlitar sig på tangentbordsnavigering är fokus ringen extremt viktig för att kunna navigera plattformen. Newsletter.jsx hade en tab index, även denna var problematiskt då den kan störa den naturliga tabbordningen för användarna.
+CSS filen hade stylingen \*:focus {outline: none} detta är problematiskt då fokus ringen inte syns. För personer som förlitar sig på tangentbordsnavigering är fokus ringen extremt viktig för att kunna navigera plattformen. Newsletter.jsx hade en tab index, även denna var problematiskt då den kan störa den naturliga tabbordningen för användarna.
 
 Åtgärd:
 Ersatt den tidigare focus stylingen med focus-visible som får fokusringen att synas bättre. Tog även bort tabindex för newsletter.
@@ -256,3 +256,36 @@ Varukorg: 95 i Accessibility score.
 
 Slutsats:
 Optimeringen har gjort så att användaren kan enklare navigera plattformen samtidigt som den ökat lighthouse poängen för startsidan/ Home med 4.
+
+## Leon - Optimering Kontrast
+
+Problem:
+Flera texter och knappelement uppnådde inte kraven för färgkontrast. Detta gör det svårt att se vissa texter speciellt för människor med nedsatt syn.
+
+Åtgärd:
+Justerade färgvariablerna i :root.
+
+Teknisk motivering:
+För att uppnå WCAG kraven krävs tillräckligt kontrast mellan förgrund och bakgrund.
+
+Pull Request:
+Genomförd i fix/a11y-contrast och mergas till main.
+
+Före/efter-resultat:
+
+Före optimering:
+Startsidan / Home: 95 i Accessibility score.
+Meny: 96 i Accessibility score.
+Om oss: 96 i Accessibility score.
+Kontakt: 96 i Accessibility score.
+Varukorg: 95 i Accessibility score.
+
+Efter optimering:
+Startsidan / Home: 100 i Accessibility score.
+Meny: 100 i Accessibility score.
+Om oss: 100 i Accessibility score.
+Kontakt: 100 i Accessibility score.
+Varukorg: 100 i Accessibility score.
+
+Slutsats:
+Optimeringen gör det enklare att se och läsa innehållet i plattformen. Accessibility score har ökat till 100 på alla sidor.
