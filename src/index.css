@@ -15,8 +15,10 @@
     box-sizing: border-box;
 }
 
-*:focus {
-    outline: none;
+:focus-visible {
+    outline: 3px solid blue;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0c0c0c;
 }
 
 html,

@@ -24,7 +24,6 @@ export default function Newsletter() {
                         id="email"
                         type="email"
                         required
-                        tabIndex={1}
                         placeholder="Din e-postadress"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
