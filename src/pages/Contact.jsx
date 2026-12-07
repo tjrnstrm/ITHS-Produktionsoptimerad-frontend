@@ -12,9 +12,15 @@ export default function Contact() {
     const update = (field) => (e) =>
         setForm({ ...form, [field]: e.target.value })
 
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (form.name && form.email) {
+            setSent(true)
+        }
+    }
     return (
         <div className="page">
-            <div className="page-title">Kontakta oss</div>
+            <h1 className="page-title">Kontakta oss</h1>
             <div className="contact">
                 <div>
                     <p>
@@ -27,20 +33,36 @@ export default function Contact() {
                             snart.
                         </div>
                     ) : (
-                        <div className="form">
+                        <form className="form" onSubmit={handleSubmit}>
+                            <label htmlFor="contact-name" className="sr-only">
+                                Namn
+                            </label>
                             <input
-                                id="field"
+                                id="contact-name"
                                 placeholder="Namn"
                                 value={form.name}
+                                required
                                 onChange={update('name')}
                             />
+                            <label htmlFor="contact-email" className="sr-only">
+                                E-post
+                            </label>
                             <input
-                                id="field"
+                                id="contact-email"
+                                type="email"
+                                required
                                 placeholder="E-post"
                                 value={form.email}
                                 onChange={update('email')}
                             />
+                            <label
+                                htmlFor="contact-subject"
+                                className="sr-only"
+                            >
+                                Ärende
+                            </label>
                             <select
+                                id="contact-subject"
                                 value={form.subject}
                                 aria-label="Välj ärende"
                                 onChange={update('subject')}
@@ -51,21 +73,23 @@ export default function Contact() {
                                 <option value="bokning">Boka lokalen</option>
                                 <option value="ovrigt">Övrigt</option>
                             </select>
+                            <label
+                                htmlFor="contact-message"
+                                className="sr-only"
+                            >
+                                Meddelande
+                            </label>
                             <textarea
                                 placeholder="Meddelande"
+                                id="contact-message"
                                 rows={6}
                                 value={form.message}
                                 onChange={update('message')}
                             />
-                            <div
-                                className="btn btn-primary"
-                                onClick={() =>
-                                    form.name && form.email && setSent(true)
-                                }
-                            >
+                            <button type="submit" className="btn btn-primary">
                                 Skicka
-                            </div>
-                        </div>
+                            </button>
+                        </form>
                     )}
                 </div>
                 <div>

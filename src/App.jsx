@@ -26,7 +26,7 @@ export default function App() {
         <div className="app">
             <PromoBanner />
             <Header />
-            <div className="content">
+            <main className="content">
                 <Suspense fallback={<div className="page">Laddar...</div>}>
                     <Routes>
                         <Route path="/" element={<Home />} />
@@ -38,7 +38,7 @@ export default function App() {
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                 </Suspense>
-            </div>
+            </main>
             <Footer />
             <CookieBanner />
         </div>

@@ -183,11 +183,43 @@ Innan optimering:
 Startsidan/ home 42 i Accessibility score.
 
 Efter optimering:
-Startsidan/ Home: 91 i Accessibility score.
+Startsidan/ Home: 89 i Accessibility score.
+Meny: 94 i Accessibility score.
+Om oss: 94 i Accessibility score.
+Kontakt: 94 i Accessibility score.
+Varukorg: 93 i Accessibility score.
+
+Slutsats:
+Vi kan se en enorm förbättring kring alla sidor. Startsidan gick upp med 49 lighthouse poäng.
+
+## Leon - Optimering av Semantisk HTML
+
+Problem:
+Projektet saknade korrekt uppdelning av koden med header, main, footer och sektion element. Projektet byggde även flera delar med att använda divar och spans istället för knappar och Links för navigering. Flera element saknade även labels samt att forumlär saknade form attributet.
+
+Åtgärd:
+Ersatte divs med korrekt HTML struktur för content, footer, header etc samt ersatte div och span knapparna med buttons och links. Vidare lade jag till label där det behövdes.
+
+Teknisk motivering:
+Kod med semantiska HTML-element som exempelvis header, main, footer, section, button och länk-komponenter gör projektet mer strukturerat samtidigt som det ger rätt roll och funktion till webbläsare och hjälpmedel.
+
+Pull Request:
+Genomförd i fix/a11y-semantic-html och mergadas med main.
+
+Före/efter-resultat:
+Före optimering:
+Startsidan / Home: 89 i Accessibility score.
+Meny: 94 i Accessibility score.
+Om oss: 94 i Accessibility score.
+Kontakt: 94 i Accessibility score.
+Varukorg: 93 i Accessibility score.
+
+Efter optimering:
+Startsidan / Home: 91 i Accessibility score.
 Meny: 96 i Accessibility score.
 Om oss: 96 i Accessibility score.
 Kontakt: 96 i Accessibility score.
 Varukorg: 95 i Accessibility score.
 
 Slutsats:
-Vi kan se en enorm förbättring kring alla sidor. Startsidan gick upp med 49 lighthouse poäng.
+Optimeringen ökade lighthouse poängen i alla sidor men inte till lika hög grad som tidigare optimering.

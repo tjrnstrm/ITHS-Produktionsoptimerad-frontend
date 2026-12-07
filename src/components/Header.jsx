@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import Icon from './Icon'
 import logoImg from '../assets/images/logo-480w.webp'
@@ -7,21 +7,20 @@ import logoImg from '../assets/images/logo-480w.webp'
 export default function Header() {
     const [open, setOpen] = useState(false)
     const { count } = useCart()
-    const navigate = useNavigate()
 
     return (
-        <div className="header">
+        <header className="header">
             <div className="header-inner">
-                <div className="logo" onClick={() => navigate('/')}>
+                <Link to="/" className="logo" onClick={() => setOpen(false)}>
                     <img
                         src={logoImg}
                         width={480}
                         height={144}
                         alt="Fikabarens logga med hemsidans namn och bild på en bulle"
                     />
-                </div>
+                </Link>
 
-                <div className={`nav ${open ? 'nav-open' : ''}`}>
+                <nav className={`nav ${open ? 'nav-open' : ''}`}>
                     <NavLink to="/" end onClick={() => setOpen(false)}>
                         Hem
                     </NavLink>
@@ -34,7 +33,7 @@ export default function Header() {
                     <NavLink to="/kontakt" onClick={() => setOpen(false)}>
                         Kontakt
                     </NavLink>
-                </div>
+                </nav>
 
                 <div className="header-actions">
                     <Link
@@ -57,6 +56,6 @@ export default function Header() {
                     </button>
                 </div>
             </div>
-        </div>
+        </header>
     )
 }
