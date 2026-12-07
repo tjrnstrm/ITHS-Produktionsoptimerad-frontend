@@ -223,3 +223,36 @@ Varukorg: 95 i Accessibility score.
 
 Slutsats:
 Optimeringen ökade lighthouse poängen i alla sidor men inte till lika hög grad som tidigare optimering.
+
+## Leon - Optimering av tangentbordsnavigering
+
+Problem:
+CSS filen hade stylingen *:focus {outline: none} detta är problematiskt då fokus ringen inte syns. För personer som förlitar sig på tangentbordsnavigering är fokus ringen extremt viktig för att kunna navigera plattformen. Newsletter.jsx hade en tab index, även denna var problematiskt då den kan störa den naturliga tabbordningen för användarna.
+
+Åtgärd:
+Ersatt den tidigare focus stylingen med focus-visible som får fokusringen att synas bättre. Tog även bort tabindex för newsletter.
+
+Teknisk motivering:
+Focus-visible visar en tydlig fokusram vid tangentbordsnavigering utan att störa musklick. Borttagning av tabindex gör så att navigeringen enklare kan följa DOM ordningen.
+
+Pull Request:
+Genomförd i feat/keyboard-navigation och mergas med main.
+
+Före/efter-resultat:
+
+Före optimering:
+Startsidan / Home: 91 i Accessibility score.
+Meny: 96 i Accessibility score.
+Om oss: 96 i Accessibility score.
+Kontakt: 96 i Accessibility score.
+Varukorg: 95 i Accessibility score.
+
+Efter optimering:
+Startsidan / Home: 95 i Accessibility score.
+Meny: 96 i Accessibility score.
+Om oss: 96 i Accessibility score.
+Kontakt: 96 i Accessibility score.
+Varukorg: 95 i Accessibility score.
+
+Slutsats:
+Optimeringen har gjort så att användaren kan enklare navigera plattformen samtidigt som den ökat lighthouse poängen för startsidan/ Home med 4.
