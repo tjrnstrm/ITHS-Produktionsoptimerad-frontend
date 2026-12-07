@@ -163,3 +163,31 @@ reviews-chunk (dist/assets/reviews-\*.js): 78.84 kB (gzip: 17.09 kB) (-952.60 kB
 
 Slutsats:
 Rensingen av dubletterna minskade reviews med runt 92% och tog bort varningen för chunks över 500 kB i npm run build. Recensionerna syns nu även mer korrekt då den inte visar samma recension flertal gånger.
+
+## Leon - Tillgänglighet: Optimering av kritiska och allvarliga axe-fel
+
+Problem:
+Efter skanning med lighthouse identifierades flera axe fel som påverkade både skärmläsare och zoomstöd för användarna. Saknat språkattribut, blockerad zoom i viewport samt knappar, länkar, select menyer, en iframe och bilder utan tillgängliga namn eller etiketter.
+
+Åtgärd:
+Lade till lang="sv" i html taggen, tog bort maximum-scale=1.0 och user-scalable=no i index.html. Lade till aria-label på ikonknappar, ikonlänkar och select-menyer i Header.jsx, Footer.jsx, Menu.jsx och Contact.jsx, samt aria-expanded på menyknappen i Header.jsx. Lade även till title på iframe-elementet i Contact.jsx och alt={product.name} på produktbilderna i Cart.jsx.
+
+Teknisk motivering:
+Skärmläsare kräver ett konkret språkattribute för uppläsning. Tillgängliga namn (aria-label, title, alt) på interaktiva kontroller, ramar och bilder är viktigt så att de kan tolkas av skärmläsare. Att tillåta pinch-to-zoom i viewport är relevant för de användare som har nedsatt syn.
+
+Pull Request:
+Genomförd i fix/a11y-semantics-axe och mergas till main.
+
+Före/efter-resultat:
+Innan optimering:
+Startsidan/ home 42 i Accessibility score.
+
+Efter optimering:
+Startsidan/ Home: 91 i Accessibility score.
+Meny: 96 i Accessibility score.
+Om oss: 96 i Accessibility score.
+Kontakt: 96 i Accessibility score.
+Varukorg: 95 i Accessibility score.
+
+Slutsats:
+Vi kan se en enorm förbättring kring alla sidor. Startsidan gick upp med 49 lighthouse poäng.
