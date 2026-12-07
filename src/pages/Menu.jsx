@@ -59,7 +59,11 @@ export default function Menu() {
                         updateQuery(e.target.value)
                     }}
                 />
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <select
+                    aria-label="Sortera meny"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                >
                     <option value="popular">Populärast</option>
                     <option value="price-asc">Pris: lägst först</option>
                     <option value="price-desc">Pris: högst först</option>

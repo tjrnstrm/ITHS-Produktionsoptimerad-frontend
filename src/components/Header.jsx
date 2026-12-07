@@ -37,7 +37,11 @@ export default function Header() {
                 </div>
 
                 <div className="header-actions">
-                    <Link to="/varukorg" className="cart-link">
+                    <Link
+                        to="/varukorg"
+                        className="cart-link"
+                        aria-label="Varukorg"
+                    >
                         <Icon name="ShoppingBag" size={22} />
                         {count > 0 && (
                             <span className="cart-count">{count}</span>
@@ -45,6 +49,8 @@ export default function Header() {
                     </Link>
                     <button
                         className="menu-toggle"
+                        aria-label={open ? 'Stäng meny' : 'Öppna meny'}
+                        aria-expanded={open}
                         onClick={() => setOpen(!open)}
                     >
                         <Icon name={open ? 'X' : 'Menu'} size={24} />
