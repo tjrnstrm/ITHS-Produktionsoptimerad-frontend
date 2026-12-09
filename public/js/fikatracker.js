@@ -6,26 +6,15 @@
   var visitor = document.cookie.match(/fika_vid=([^;]+)/);
   var id = visitor ? visitor[1] : null;
 
-  // Skapa ett "fingeravtryck" av besökaren för att räkna unika besök
-  function fingerprint() {
-    var parts = [
-      navigator.userAgent,
-      navigator.language,
-      screen.width + 'x' + screen.height,
-      new Date().getTimezoneOffset(),
-    ].join('|');
-    var hash = 0;
-    for (var round = 0; round < 60000; round++) {
-      for (var i = 0; i < parts.length; i++) {
-        hash = (hash << 5) - hash + parts.charCodeAt(i) + round;
-        hash |= 0;
-      }
-    }
-    return Math.abs(hash).toString(36);
+  // Skapa ett slumpat besöks-id för att räkna unika besök
+  function createVisitorId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    // Reserv för miljöer utan randomUUID (t.ex. http utan https)
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
   }
 
   if (!id) {
-    id = fingerprint();
+    id = createVisitorId();
     document.cookie = 'fika_vid=' + id + '; path=/; max-age=31536000';
   }
 
@@ -33,12 +22,19 @@
   window.FikaTracker = {
     id: id,
     track: function (event, data) {
-      var payload = { id: id, event: event, data: data || {}, t: Date.now() - start, url: location.pathname };
-      if (window.console && console.debug) console.debug('[FikaTracker]', payload);
+      var payload = {
+        id: id,
+        event: event,
+        data: data || {},
+        t: Date.now() - start,
+        url: location.pathname,
+      };
+      if (window.console && console.debug)
+        console.debug('[FikaTracker]', payload);
     },
   };
 
-  $(document).ready(function () {
+  document.addEventListener('DOMContentLoaded', function () {
     window.FikaTracker.track('pageview');
   });
 })();
