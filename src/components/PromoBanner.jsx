@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 export default function PromoBanner() {
     const [visible, setVisible] = useState(false)
+    const [closed, setClosed] = useState(false)
 
     useEffect(() => {
         // Hämta veckans erbjudande (simulerad fördröjning från CMS)
@@ -9,10 +10,13 @@ export default function PromoBanner() {
         return () => clearTimeout(t)
     }, [])
 
-    if (!visible) return null
+    if (closed) return null
 
     return (
-        <div className="promo animate__animated animate__fadeInDown">
+        <div
+            className={`promo ${visible ? 'fade-in-down' : 'promo-hidden'}`}
+            aria-hidden={!visible}
+        >
             <span>
                 ☕ Veckans erbjudande: Kaffe + kanelbulle för 59 kr! Gäller
                 t.o.m. söndag.
@@ -21,7 +25,7 @@ export default function PromoBanner() {
                 type="button"
                 aria-label="Stäng erbjudande"
                 className="promo-close"
-                onClick={() => setVisible(false)}
+                onClick={() => setClosed(true)}
             >
                 ✕
             </button>
