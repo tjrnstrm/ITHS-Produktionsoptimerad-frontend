@@ -163,6 +163,11 @@ h5 {
   position: relative;
 }
 
+/* Platsen reserveras direkt så att sidan inte hoppar när erbjudandet visas */
+.promo-hidden {
+  visibility: hidden;
+}
+
 .promo-close {
   position: absolute;
   right: 1rem;
@@ -178,16 +183,25 @@ h5 {
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
   min-height: 85vh;
-  background-size: cover;
-  background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
 }
 
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .hero-overlay {
+  position: relative;
   padding: 2rem;
   max-width: 720px;
 }
@@ -806,5 +820,42 @@ h2.footer-title {
 
   .hero {
     min-height: 70vh;
+  }
+}
+
+/* ---------- Animationer (ersätter animate.css) ---------- */
+/* Ingen opacity: 0 här – hero-rubriken ska synas direkt så att LCP inte fördröjs */
+@keyframes fadeInUp {
+  from {
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 1s both;
+}
+
+.fade-in-down {
+  animation: fadeInDown 1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .fade-in-down {
+    animation: none;
   }
 }

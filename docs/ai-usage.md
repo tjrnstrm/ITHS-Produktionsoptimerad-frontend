@@ -6,6 +6,8 @@
 - Användes för att kolla vilka resursoptimeringar som kan göras i projektet.
 - Användes för att göra om besöksräknaren i fikatracker.
 - Användes för att ta bort fonts som inte används.
+- Använt för att summera och skriva commit meddelanden.
+- Använt för att matcha fade animeringen från animate.css iställlet för att behöva importera hela scriptet.
 
 ## Leon AI: Claude/ Copilot
 
