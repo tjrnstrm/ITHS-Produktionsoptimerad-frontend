@@ -179,8 +179,13 @@ Pull Request:
 Genomförd i fix/a11y-semantics-axe och mergas till main.
 
 Före/efter-resultat:
+Notera resulaten mäter baseline i render gentemot npm run build/ preview.
 Innan optimering:
 Startsidan/ home 42 i Accessibility score.
+Meny: 41 i Accessibility score.
+Om oss: 50 i Accessibility score.
+Kontakt: 37 i Accessibility score.
+Varukorg: 36 i Accessibility score.
 
 Efter optimering:
 Startsidan/ Home: 89 i Accessibility score.
@@ -289,3 +294,33 @@ Varukorg: 100 i Accessibility score.
 
 Slutsats:
 Optimeringen gör det enklare att se och läsa innehållet i plattformen. Accessibility score har ökat till 100 på alla sidor.
+
+## Leon - Bildoptimering
+
+Problem:
+Projektet använde sig av flera PNG bilder och saknade stöd för lazy loading. Detta är problematiskt då vi inte endast laddar in stora bildfiler utan även att de laddas in när användaren inte ser bilderna. Det är alltså inte värt att använda resurser till att ladda in bilder som inte syns direkt på sidan.
+
+Åtgärd:
+Ändrade bildernas format från PNG till WebP och lade till lazy loading där det var relevant.
+
+Teknisk motivering:
+Äldre format som PNG ger större filstorlekar än WebP. Detta gör att webbläsaren behöver ladda ner mer data. Lazy loading är viktigt då den minskar den initiala nätverksbelastningen då den endast laddar ner bilder när de behövs.
+
+Pull Request:
+Genomfördes i Leon-feature-images och mergades med main.
+
+Före/efter-resultat:
+Före optimering:
+Startsidan: 35 i performance.
+Meny: 42 i performance.
+Varukorg: 46 i performance.
+
+Efter optimering
+Startsidan/ home 30 i performance.
+Meny: 43 i performance
+Varukorg: 46 i performance
+
+Ur ett poäng perspektiv i Lighthouse såg jag ingen större skillnad i totalpoäng, men varningarna angående lazy loading och moderna bildformat försvann. Notera att testerna kördes lokalt via npm run preview medan tidigare mätningar var mot baseline i Render.
+
+Slutsats:
+Såg inte större förbättringar från lighthouse-testet men errors kring bildformat har åtgärdats samtidigt som vi behållit den originella designen.
