@@ -195,7 +195,7 @@ Kontakt: 94 i Accessibility score.
 Varukorg: 93 i Accessibility score.
 
 Slutsats:
-Vi kan se en enorm förbättring kring alla sidor. Startsidan gick upp med 49 lighthouse poäng.
+Vi kan se en enorm förbättring kring alla sidors lighthouse poäng.
 
 ## Leon - Optimering av Semantisk HTML
 
