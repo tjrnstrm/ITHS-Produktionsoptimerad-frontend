@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checka ut koden
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installera Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -34,7 +34,7 @@ jobs:
         run: npm run build
 
       - name: Spara bygget
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -50,29 +50,45 @@ jobs:
       group: production
       cancel-in-progress: false
     steps:
-      - name: Hämta bygget
-        uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-
       - name: Starta deploy på Render
-        run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
-
-      - name: Vänta tills den nya versionen är publicerad
+        id: trigger
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: |
-          # Vite ger JS-filen ett namn med innehållshash, t.ex. assets/index-HNydpogk.js.
-          # När den publicerade index.html pekar på samma fil som vårt bygge är deployen klar.
-          expected=$(grep -o 'assets/index-[^"]*\.js' dist/index.html | head -1)
-          echo "Väntar på $expected på $SITE_URL"
+          # Deploy hooken svarar med id:t för den nya deployen: {"deploy":{"id":"dep-..."}}
+          response=$(curl --fail --silent --show-error -X POST "$HOOK")
+          deploy_id=$(echo "$response" | jq -r '.deploy.id')
+          # Tjänstens id finns i hookens URL: https://api.render.com/deploy/srv-...?key=...
+          service_id=$(echo "$HOOK" | grep -o 'srv-[a-z0-9]*')
+          echo "Startade deploy $deploy_id för $service_id"
+          echo "deploy_id=$deploy_id" >> "$GITHUB_OUTPUT"
+          echo "service_id=$service_id" >> "$GITHUB_OUTPUT"
+
+      # Frågar Renders API om statusen för just den här deployen tills den är live
+      - name: Vänta tills deployen är live
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          SERVICE_ID: ${{ steps.trigger.outputs.service_id }}
+          DEPLOY_ID: ${{ steps.trigger.outputs.deploy_id }}
+        run: |
           for i in $(seq 1 60); do
-            if curl --silent "$SITE_URL/" | grep -q "$expected"; then
-              echo "Ny version publicerad efter cirka $((i * 15)) s"
-              exit 0
-            fi
+            status=$(curl --fail --silent --show-error \
+              -H "Authorization: Bearer $RENDER_API_KEY" \
+              -H "Accept: application/json" \
+              "https://api.render.com/v1/services/$SERVICE_ID/deploys/$DEPLOY_ID" \
+              | jq -r '.status // .deploy.status')
+            echo "Status: $status"
+            case "$status" in
+              live)
+                echo "Deployen är live efter cirka $((i * 15)) s"
+                exit 0 ;;
+              build_failed|update_failed|pre_deploy_failed|canceled|deactivated)
+                echo "Deployen misslyckades: $status"
+                exit 1 ;;
+            esac
             sleep 15
           done
-          echo "Den nya versionen syntes inte inom 15 minuter"
+          echo "Deployen blev inte live inom 15 minuter"
           exit 1
 
   # Lighthouse CI mot den publicerade sajten efter driftsättning
@@ -81,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Installera Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -97,7 +113,7 @@ jobs:
         run: npx --yes @lhci/cli@0.17.0 upload --target=filesystem --outputDir=./lighthouse-reports
 
       - name: Ladda upp mätresultaten
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse-${{ github.sha }}
           path: lighthouse-reports
