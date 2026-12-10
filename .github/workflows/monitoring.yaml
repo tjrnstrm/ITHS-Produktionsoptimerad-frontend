@@ -1,0 +1,118 @@
+name: Monitoring
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # varje dag kl. 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # för att kunna committa historiken till monitoring-branchen
+
+concurrency:
+  group: monitoring
+  cancel-in-progress: false
+
+env:
+  # Den publicerade sajten på Render (utan avslutande /)
+  SITE_URL: https://slcm-ex1-prod.onrender.com
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut koden
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Historiken sparas på en egen branch så att main inte fylls med mätdata
+      - name: Byt till monitoring-branchen
+        run: |
+          if git ls-remote --exit-code --heads origin monitoring > /dev/null; then
+            git fetch origin monitoring
+            git switch monitoring
+          else
+            git switch --orphan monitoring
+            git rm -rf --quiet . || true
+          fi
+          mkdir -p history
+
+      # Render (gratisnivå) somnar efter en stunds inaktivitet. Första anropet
+      # visar hur lång tid det tar att vakna, det andra svarstiden när sajten är vaken.
+      - name: Kontrollera att sajten svarar
+        run: |
+          first=$(curl --silent --output /dev/null --max-time 120 --write-out '%{http_code} %{time_total}' "$SITE_URL/" || echo "000 120")
+          second=$(curl --silent --output /dev/null --max-time 60 --write-out '%{http_code} %{time_total}' "$SITE_URL/" || echo "000 60")
+          read status first_time <<< "$first"
+          read status2 second_time <<< "$second"
+          echo "Status: $status / $status2, första svaret: ${first_time}s, andra svaret: ${second_time}s"
+          [ -f history/checks.csv ] || echo "tid,status,forsta_svar_s,andra_svar_s" > history/checks.csv
+          echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$status2,$first_time,$second_time" >> history/checks.csv
+
+      - name: Installera Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kör Lighthouse (5 körningar per sida, mobil)
+        run: |
+          npx --yes @lhci/cli@0.17.0 collect \
+            --url="$SITE_URL/" \
+            --url="$SITE_URL/meny" \
+            --url="$SITE_URL/om-oss" \
+            --numberOfRuns=5
+          npx --yes @lhci/cli@0.17.0 upload --target=filesystem --outputDir=./lighthouse-reports
+
+      # Lägger till en rad per sida (medianrapporten) i history/lighthouse.csv
+      - name: Spara mätvärden i historiken
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs'
+          import path from 'node:path'
+
+          const dir = 'lighthouse-reports'
+          const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'))
+          const file = 'history/lighthouse.csv'
+          if (!fs.existsSync(file)) {
+            fs.writeFileSync(file, 'tid,sida,performance,accessibility,lcp_ms,tbt_ms,cls,ttfb_ms,overfort_kb,requests,js_kb\n')
+          }
+          const time = new Date().toISOString().slice(0, 19) + 'Z'
+          for (const run of manifest.filter((r) => r.isRepresentativeRun)) {
+            const jsonPath = fs.existsSync(run.jsonPath) ? run.jsonPath : path.join(dir, path.basename(run.jsonPath))
+            const lhr = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
+            const a = lhr.audits
+            const summary = a['resource-summary'].details.items
+            const total = summary.find((x) => x.resourceType === 'total')
+            const script = summary.find((x) => x.resourceType === 'script')
+            const row = [
+              time,
+              new URL(run.url).pathname,
+              Math.round(lhr.categories.performance.score * 100),
+              Math.round(lhr.categories.accessibility.score * 100),
+              Math.round(a['largest-contentful-paint'].numericValue),
+              Math.round(a['total-blocking-time'].numericValue),
+              a['cumulative-layout-shift'].numericValue.toFixed(3),
+              Math.round(a['server-response-time'].numericValue),
+              (total.transferSize / 1024).toFixed(1),
+              total.requestCount,
+              ((script?.transferSize ?? 0) / 1024).toFixed(1),
+            ]
+            fs.appendFileSync(file, row.join(',') + '\n')
+            console.log(row.join(','))
+          }
+          EOF
+
+      - name: Committa historiken
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add history
+          git commit -m "monitoring: mätning $(date -u +%Y-%m-%d)"
+          git push origin monitoring
+
+      - name: Ladda upp de fullständiga Lighthouse-rapporterna
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoring-lighthouse-${{ github.run_id }}
+          path: lighthouse-reports
+          retention-days: 90
