@@ -1,0 +1,104 @@
+name: Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  # Den publicerade sajten på Render (utan avslutande /)
+  SITE_URL: https://slcm-ex1-prod.onrender.com
+
+jobs:
+  # Installation och produktionsbygge – körs på både push och pull requests
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut koden
+        uses: actions/checkout@v4
+
+      - name: Installera Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installera beroenden
+        run: npm ci
+
+      - name: Produktionsbygge
+        run: npm run build
+
+      - name: Spara bygget
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  # Driftsättning på Render via deploy hook – bara vid push till main
+  deploy:
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - name: Hämta bygget
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Starta deploy på Render
+        run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+
+      - name: Vänta tills den nya versionen är publicerad
+        run: |
+          # Vite ger JS-filen ett namn med innehållshash, t.ex. assets/index-HNydpogk.js.
+          # När den publicerade index.html pekar på samma fil som vårt bygge är deployen klar.
+          expected=$(grep -o 'assets/index-[^"]*\.js' dist/index.html | head -1)
+          echo "Väntar på $expected på $SITE_URL"
+          for i in $(seq 1 60); do
+            if curl --silent "$SITE_URL/" | grep -q "$expected"; then
+              echo "Ny version publicerad efter cirka $((i * 15)) s"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Den nya versionen syntes inte inom 15 minuter"
+          exit 1
+
+  # Lighthouse CI mot den publicerade sajten efter driftsättning
+  lighthouse:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Installera Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kör Lighthouse (5 körningar per sida, mobil)
+        run: |
+          npx --yes @lhci/cli@0.17.0 collect \
+            --url="$SITE_URL/" \
+            --url="$SITE_URL/meny" \
+            --url="$SITE_URL/om-oss" \
+            --numberOfRuns=5
+
+      - name: Spara rapporterna som filer
+        run: npx --yes @lhci/cli@0.17.0 upload --target=filesystem --outputDir=./lighthouse-reports
+
+      - name: Ladda upp mätresultaten
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: lighthouse-reports
+          retention-days: 90
